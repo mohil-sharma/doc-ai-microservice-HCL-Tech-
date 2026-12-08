@@ -1,0 +1,55 @@
+{
+  "summarization_cases": [
+    {
+      "id": "sum-1",
+      "text": "FastAPI is a modern web framework for building REST APIs with Python based on standard type hints. It uses Pydantic for automatic request validation and generates interactive OpenAPI documentation automatically. Because FastAPI supports asynchronous endpoints natively, it handles high concurrency workloads such as LLM API calls without blocking worker threads. Teams also containerize FastAPI services with Docker to keep local and cloud deployments consistent.",
+      "expected_keywords": ["fastapi", "pydantic", "asynchronous", "python"],
+      "max_length": 300,
+      "max_sentences": 2
+    },
+    {
+      "id": "sum-2",
+      "text": "Data pipelines in production require strict schema validation, automated retries, and clear observability metrics. When upstream data sources change unexpectedly, validation layers catch malformed records before they corrupt downstream analytics tables. Monitoring latency and error rates helps engineers detect regressions early during deployments. Automated test suites in CI pipelines verify these contracts on every commit.",
+      "expected_keywords": ["validation", "pipelines", "automated", "deployments"],
+      "max_length": 280,
+      "max_sentences": 2
+    },
+    {
+      "id": "sum-3",
+      "text": "Large language models excel at extracting insights from unstructured documents, but raw model outputs must be evaluated systematically. Evaluation suites measure keyword recall, factual grounding, response latency, and refusal behavior on out-of-scope questions. Tracking these metrics before and after prompt changes prevents silent quality drops in production.",
+      "expected_keywords": ["language models", "evaluation", "latency", "grounding"],
+      "max_length": 280,
+      "max_sentences": 2
+    }
+  ],
+  "qa_cases": [
+    {
+      "id": "qa-1",
+      "context": "The document processing microservice runs on port 8000 using Uvicorn. It exposes endpoints for text summarization, context-grounded Q&A, and asynchronous batch jobs. Request payloads are validated using Pydantic v2 models.",
+      "question": "Which port does the document processing microservice run on?",
+      "expected_terms": ["8000", "uvicorn"],
+      "should_answer": true
+    },
+    {
+      "id": "qa-2",
+      "context": "In local fallback mode, the service scores sentences using normalized term frequency and removes common stopwords. When an OpenAI API key is provided, requests are routed to AsyncOpenAI with configurable model names.",
+      "question": "How does the local fallback mode score sentences?",
+      "expected_terms": ["term frequency", "stopwords"],
+      "should_answer": true
+    },
+    {
+      "id": "qa-3",
+      "context": "Batch summarization requests return HTTP 202 Accepted with a unique job ID. Clients can poll the job status endpoint until all documents finish processing in the background.",
+      "question": "What HTTP status code do batch summarization requests return?",
+      "expected_terms": ["202"],
+      "should_answer": true
+    },
+    {
+      "id": "qa-4",
+      "context": "The service is packaged in a Python 3.11 slim Docker image and exposes a health check endpoint at /api/v1/health.",
+      "question": "What is the PostgreSQL database password used in production?",
+      "expected_terms": [],
+      "should_answer": false
+    }
+  ]
+}

@@ -13,8 +13,15 @@ __pycache__/
 *$py.class
 *.so
 
-# IDE
+# IDE & OS
 .idea/
 .vscode/
 *.swp
 *.swo
+.DS_Store
+
+# Testing & caches
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
